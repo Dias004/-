@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Тень над городом — квест</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Roboto, sans-serif;
+      background: radial-gradient(circle at top, #0a0a0a, #000);
+      color: #e0e0e0;
+      min-height: 100vh;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    h1 {
+      font-size: 2rem;
+      text-align: center;
+      color: #b8aaff;
+    }
+    .card {
+      background: rgba(0,0,0,0.6);
+      border: 1px solid #333;
+      border-radius: 1rem;
+      padding: 1.5rem;
+      max-width: 500px;
+      width: 100%;
+      box-shadow: 0 0 20px rgba(100,100,255,0.1);
+    }
+    input {
+      width: 100%;
+      padding: 0.7rem;
+      margin-top: 1rem;
+      background: #111;
+      border: 1px solid #333;
+      color: #e0e0e0;
+      border-radius: 0.5rem;
+      font-size: 1rem;
+    }
+    button {
+      margin-top: 1rem;
+      width: 100%;
+      padding: 0.8rem;
+      background: linear-gradient(90deg, #6d5dfc, #4838cc);
+      color: #fff;
+      border: none;
+      border-radius: 0.5rem;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    button:hover {
+      opacity: 0.9;
+    }
+    .hidden { display: none; }
+    .stage { margin-top: 1rem; }
+    a.link {
+      color: #8ca8ff;
+      text-decoration: none;
+      display: inline-block;
+      margin-top: 0.5rem;
+    }
+    a.link:hover { text-decoration: underline; }
+    footer {
+      font-size: 0.75rem;
+      text-align: center;
+      margin-top: 2rem;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+  <div class="card" id="lock-screen">
+    <h1>Тень над городом</h1>
+    <p>Введите пароль, чтобы открыть портал.</p>
+    <input type="password" id="password" placeholder="Введите код" inputmode="numeric" />
+    <button onclick="checkPassword()">Войти</button>
+    <p id="error" style="color:#f77; display:none;">Неверный код. Попробуйте снова.</p>
+    <p style="font-size:0.8rem; color:#777; margin-top:0.5rem;">Подсказка: город хранит координаты.</p>
+  </div>
+
+  <div class="card hidden" id="main-content">
+    <h1>Пролог</h1>
+    <p>Вы вошли в закат. Невидимая нить ведёт к месту, где тишина говорит громче слов.</p>
+
+    <div class="stage" id="stage-text"></div>
+
+    <button onclick="nextStage()">Далее</button>
+    <a class="link" href="https://2gis.kz/astana/geo/70030076146831356/71.429495,51.160973" target="_blank">Открыть карту (2GIS)</a>
+  </div>
+
+  <footer>
+    Автор квеста: Невидимый хранитель<br />
+    Версия: одностраничная | Стиль: таинственный | Без фото
+  </footer>
+
+  <script>
+    const CORRECT_PASSWORD = '20243122315313';
+    let stage = 0;
+    const stages = [
+      'Улица хранит числа. Сложите часы и минуты — и вы услышите шёпот.',
+      'Указатель повернёт вас на север. Нам нужен второй ключ — в названии здания.',
+      'Вы близки. Последнее слово — в тени.'
+    ];
+
+    function checkPassword() {
+      const input = document.getElementById('password').value.trim();
+      if (input === CORRECT_PASSWORD) {
+        document.getElementById('lock-screen').classList.add('hidden');
+        document.getElementById('main-content').classList.remove('hidden');
+        document.getElementById('error').style.display = 'none';
+        showStage();
+      } else {
+        document.getElementById('error').style.display = 'block';
+      }
+    }
+
+    function showStage() {
+      document.getElementById('stage-text').textContent = stages[stage];
+    }
+
+    function nextStage() {
+      if (stage < stages.length - 1) {
+        stage++;
+        showStage();
+      } else {
+        stage = 0;
+        showStage();
+      }
+    }
+  </script>
+</body>
+</html>
